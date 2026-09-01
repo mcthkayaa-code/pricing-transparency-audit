@@ -450,6 +450,27 @@ diff.
   claim. The six `unset` records are a record-completeness gap tracked on the pre-freeze checklist,
   not an archival failure.
 
+## D-085 · 2026-09-01 · The failure-mode count was stale in five places, and the checker was blind to it by construction
+
+- What happened: `methods-tooling-failure-modes.md` documents 37 failure modes. The paper said 33,
+  in two places. The published article said 33, in two places. The README said 33. The register had
+  grown four times since those sentences were written and not one of them moved with it.
+- Why nothing caught it: `check_published_figures.py` compares prose against data for the concepts
+  it knows, and it did not know this one. Its own docstring says a concept whose patterns match
+  nothing anywhere is a failure rather than a pass — but a concept that was never declared is not
+  checked at all, and reports nothing. The tool passed clean earlier today with all five wrong.
+- The near-miss: `export_public_dataset.py` already computes this number rather than carrying it,
+  and its docstring records the same string going stale twice before. So the study knew this
+  figure was unstable, solved it in the manifest, and left the prose unchecked.
+- How it surfaced: only because a PDF was being built for archive deposit and a page was read by
+  eye. That is the reading method this study says does not work. It worked here, which is not an
+  argument for eye-reading — it is an argument that the concept list was too short.
+- What was done: the five sentences now say 37, and the checker gains a `failure modes` concept
+  that counts the register directly, so the next move is caught by the tool rather than by luck.
+- The class of defect, for wave 2: the checker's coverage is itself a figure nobody re-derives. A
+  concept list is a claim about which numbers are worth checking, and it goes stale the same way
+  the numbers do.
+
 ## D-084 · 2026-09-01 · The release now has a DOI, reversing the decision recorded in D-081
 
 - What happened: D-081 recorded that no DOI had been minted, that the paper's claim to one was

@@ -68,6 +68,12 @@ def truth():
         open(os.path.join(HERE, "orchestrator", "archive-verification.csv"))))
     out["citations"] = sum(v.values())
     out["citations_resolving"] = v["ok"] + v["ok_nearest"]
+
+    # The failure-mode register grows. Its count was carried as prose in five places and went
+    # stale in all five (D-085) while this checker passed clean, because the concept was never
+    # declared here. A concept list is itself a figure that goes stale.
+    modes = open(os.path.join(HERE, "methods-tooling-failure-modes.md"), encoding="utf-8").read()
+    out["failure_modes"] = len(re.findall(r"^\*\*\d+\.", modes, re.M))
     return out
 
 
@@ -85,6 +91,8 @@ def patterns(t):
             r"This is not a claim that the dataset is free of error\. (\d+) deviations",
         ]),
         ("highest deviation id", mx, [r"D-001 to D-0*(\d+)"]),
+        ("failure modes", t["failure_modes"], [r"(\d+) ways a documents-only",
+                                               r"(\d+) failure modes"]),
         ("cited captures", t["citations"], [r"\d+ of (\d+) citations resolve",
                                             r"(\d+) archive citations",
                                             r"\*\*total cited captures\*\* \| \*\*(\d+)\*\*"]),

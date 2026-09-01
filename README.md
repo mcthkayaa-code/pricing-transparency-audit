@@ -81,7 +81,7 @@ for every published artifact, so you can verify the copy you hold is the copy th
 
 ## The part that may be most useful if you don't care about pricing
 
-[`methods-tooling-failure-modes.md`](methods-tooling-failure-modes.md) documents **33 ways a
+[`methods-tooling-failure-modes.md`](methods-tooling-failure-modes.md) documents **37 ways a
 documents-only audit of live web pages goes wrong.** Every one happened here, was caught, and is dated
 in the log — a rendered figure that is not the figure in the markup, an archive that answers HTTP 200
 with an empty body, a decompressor that fails into noise a price regex then mines a number out of.
