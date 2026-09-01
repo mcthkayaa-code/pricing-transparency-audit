@@ -450,6 +450,26 @@ diff.
   claim. The six `unset` records are a record-completeness gap tracked on the pre-freeze checklist,
   not an archival failure.
 
+## D-084 · 2026-09-01 · The release now has a DOI, reversing the decision recorded in D-081
+
+- What happened: D-081 recorded that no DOI had been minted, that the paper's claim to one was
+  retracted, and that the owner had deferred minting an identifier — while committing to name one
+  if that changed. It changed. The release is archived on Zenodo and carries concept DOI
+  **10.5281/zenodo.22234975**, which always resolves to the latest version, and version DOI
+  **10.5281/zenodo.22234976** for v1.0.
+- Why it is logged: D-081's closing sentence made the absence a *decision* rather than an oversight.
+  Reversing a recorded decision is itself a departure from what the record says, and a reader who
+  read D-081 and stopped there would carry a statement that is no longer true.
+- What was done: the freeze stamp's "No DOI, by decision" paragraph and the paper's
+  data-availability sentence now name both identifiers. `CITATION.cff` carries the concept DOI, the
+  repository URL it had left as a placeholder, and the author's ORCID (0009-0007-6379-0416).
+- What did not change: the frozen dataset. The DOI identifies the release; it does not re-open it.
+  The v1.0 archive still contains the pre-reversal text, which is correct — it is the snapshot that
+  was current when it was taken.
+- The class of defect, for wave 2: a decision recorded in the log is a claim about the present, and
+  claims about the present go stale. D-081 said no DOI "for now". Nothing would have caught the
+  moment "for now" ended except writing this entry.
+
 ## D-083 · 2026-08-19 · The instrument cannot see a rate shown inside the product, so `absent` conflates two different worlds
 
 - What happened: `credit_rate_location` permits `pricing_page`, `docs_help_center`, `terms`,

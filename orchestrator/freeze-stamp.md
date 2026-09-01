@@ -8,7 +8,7 @@ Generated against commit **`4a02879f1e4b`** — necessarily the commit *before* 
 
 **After this stamp, a correction to the dataset is a published erratum and not an edit.** The records, the coded values, the attributions and the index scores stop moving. Anything found later is recorded in `orchestrator/deviations-log.md` and carried into the paper as a correction with its date, in the open.
 
-This is not a claim that the dataset is free of error. 82 deviations say otherwise, several of them retracting a claim this study had already made. It is a claim that **error found after this point is disclosed rather than absorbed.** (That count is interpolated, not typed: this sentence read 'Seventy-six' beside a table printing 77 until the preprint draft caught it — a typed figure going stale inside the one document that must not be wrong about its own contents.)
+This is not a claim that the dataset is free of error. 83 deviations say otherwise, several of them retracting a claim this study had already made. It is a claim that **error found after this point is disclosed rather than absorbed.** (That count is interpolated, not typed: this sentence read 'Seventy-six' beside a table printing 77 until the preprint draft caught it — a typed figure going stale inside the one document that must not be wrong about its own contents.)
 
 ## The frame
 
@@ -20,7 +20,7 @@ This is not a claim that the dataset is free of error. 82 deviations say otherwi
 | for-cause second codings (reported separately) | 3 |
 | quarantined pass-2 records (never publish) | 5 |
 | coded values in the published dataset | **2,812** |
-| deviations logged | **82** |
+| deviations logged | **83** |
 
 ## Unknowns, all attributed
 
@@ -91,6 +91,6 @@ SHA-256, so a reader can verify the copy they hold is the copy that was frozen.
 
 **One provenance defect, reported and left unfixed by decision** (D-076): a record pairing an access date with an archive URL stamped five days earlier, on the far side of a demonstrated edit to that page. Coded values survive in both captures. No record was edited by the orchestrator on freeze day and that invariant was kept in preference to the correction. **The owner reviewed the three options on 2026-08-18 and chose to leave it as a disclosed defect**, so this is a decision on the record rather than an open question.
 
-**No DOI, by decision** (D-081). The paper had carried a sentence from the protocol claiming one was minted at publication; none was. The claim is retracted, the release is identified by this repository and the checksums above, and the owner has deferred minting an identifier.
+**DOI minted 2026-09-01** (D-084, reversing D-081). The paper had carried a sentence from the protocol claiming an identifier was minted at publication; at this freeze none was, and D-081 recorded that absence as a decision rather than an oversight. The release is now archived on Zenodo: concept DOI **10.5281/zenodo.22234975** always resolves to the latest version, and **10.5281/zenodo.22234976** identifies v1.0. The per-file checksums above remain the way to verify that the copy a reader holds is the copy that was frozen.
 
 **Wave-2 items are not blockers and are listed as such** in `orchestrator/pre-freeze-checklist.md`: a fourth attribution kind for withdrawn-before-window documents, a codebook slot for a one-time credit grant, a class of official vendor page the location variables do not cover, and a checker that diffs the limitations register's prose against the tools.
