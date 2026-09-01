@@ -11,7 +11,8 @@ authors:
   - family-names: Kaya
     given-names: Mucahit
     affiliation: AI Tools Police
-repository-code: 'https://github.com/'
+    orcid: 'https://orcid.org/0009-0007-6379-0416'
+repository-code: 'https://github.com/mcthkayaa-code/pricing-transparency-audit'
 license: CC-BY-4.0
 date-released: '2026-08-17'
 keywords:
@@ -30,6 +31,6 @@ abstract: >-
   needs in order to sign up, and not what a buyer needs in order to
   budget. 57 of the 64 products with a metered generation step do
   not document whether the buyer is charged when a generation fails.
-  The release carries the full audit trail, including 78 dated
-  deviations and a note documenting 33 ways a documents-only audit
+  The release carries the full audit trail, including 82 dated
+  deviations and a note documenting 37 ways a documents-only audit
   of live web pages goes wrong.

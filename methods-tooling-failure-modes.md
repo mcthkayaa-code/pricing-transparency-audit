@@ -331,6 +331,45 @@ since a live document that suddenly mentions a figure zero times has almost cert
 rather than emptied. `tools/check_published_figures.py` does exactly this, and the first thing it
 caught was a mistake in its own author's pattern table.
 
+**37. A figure can be correct and its referent wrong, and no recomputation will tell you.** The
+analysis desk's first piece went through eight adversarial reviews. Every genuine defect the author
+produced was the same shape, and not one of them was an arithmetic error:
+
+- **"28 of 48"** — correct in the paper's own sentence about products publishing the second half of a
+  disclosure, wrong when reused as the population for a follow-up check, because it silently converted
+  an instrument gap into a vendor's non-disclosure.
+- **"53% supported more price transparency"** — correct with the source's words *virtual games* in it,
+  wrong without them, in the one section arguing about scope.
+- **"369 responses"** — a real number printed in the source, attached to the wrong quantity: it is the
+  consultation's total, not the base for the question being quoted, which states its own **n=221**.
+- **"57 of 64 do not document"** — correct as a count and false as a characterisation. Only 54 are
+  vendor silence; one is a page we could not fetch, one a basis too thin to attribute, and one a
+  product whose own documents answer the question on a surface our instrument could not choose.
+
+In every case the number existed, was transcribed correctly, and described something adjacent to what
+the sentence claimed. **`check_published_figures.py` passes all four**, because the figure is right.
+So does a human re-deriving the total. The defect lives in the noun, not the number.
+
+Two things follow. First, **a figure is only transferable with the frame it was computed in** — moving
+a verified number into a new sentence requires re-checking the frame, not the arithmetic. Second, and
+more useful for the tooling: **`unknown` is not one thing, and any floor-item finding stated in prose
+needs its `unknown_kind` split visible in a generated report, not just its total.** The 57 stayed
+wrong through four passes and a full 39-figure recomputation precisely because no report printed the
+attribution split behind it. That is the single highest-value report change for wave 2.
+
+The catch itself is worth recording too: it came from the adversarial referee, not from the author,
+not from the orchestrator, and not from any validator — and on the round that found it, the referee's
+stated reason was wrong while its verdict was right. **An adversarial check does not have to be right
+about why to be right that something needs looking at.**
+
+**The tell is grammatical, not numerical**, which is what makes this tractable. Two more instances
+appeared in the final pass and fit the pattern exactly: a credit range invented as an illustration and
+read as a finding, and a correct count of *records* read as a count of *vendors*. Neither is
+arithmetic. So the wave-2 checker to build is not another recomputation — it is one that asks, of
+every figure in published prose, **"what exactly is this number counting, and does the sentence say
+that?"** Every one of the six instances across eight review passes would have failed that question,
+and none of them failed any check we had.
+
 ---
 
 ## What actually caught these
