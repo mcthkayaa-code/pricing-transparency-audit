@@ -450,6 +450,26 @@ diff.
   claim. The six `unset` records are a record-completeness gap tracked on the pre-freeze checklist,
   not an archival failure.
 
+## D-086 · 2026-09-01 · Two files that carry the headline figure to outside systems were never checked, and one of them shipped a wrong number into a DOI record
+
+- What happened: `CITATION.cff` said 82 dated deviations and `README.md` said 78. The count was 84.
+  Neither file is in `check_published_figures.py`'s surface list, so neither was ever compared
+  against the data.
+- Why it matters more than an ordinary stale number: `CITATION.cff` is not read by humans first.
+  Zenodo reads it at release time and builds the archived record's title, author, licence and
+  description from it. The v1.2 record was therefore published, under a DOI, describing an audit
+  trail of 82 deviations that had 84. A permanent identifier now points at a snapshot whose own
+  citation file disagrees with its own paper.
+- Why nothing caught it: D-085 lengthened the checker's concept list. This is the other axis. A
+  checker verifies concepts on surfaces, and the surface list was written when the study had four
+  documents. `CITATION.cff` and `README.md` were added later and nobody went back.
+- What was done: both files corrected, and both added to `SURFACES`. The record for v1.2 was
+  corrected by hand on Zenodo, which is what a published erratum looks like when the artefact is
+  already frozen; the repository fix ships in the next release.
+- The class of defect, for wave 2: machine-read files are the most dangerous place for a carried
+  figure, because no reader is looking at them. Any file another system parses should be in the
+  surface list the day it is created.
+
 ## D-085 · 2026-09-01 · The failure-mode count was stale in five places, and the checker was blind to it by construction
 
 - What happened: `methods-tooling-failure-modes.md` documents 37 failure modes. The paper said 33,

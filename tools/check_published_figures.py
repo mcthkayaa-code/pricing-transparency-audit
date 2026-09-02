@@ -47,6 +47,11 @@ SURFACES = [
     # of these went stale unnoticed: the sweep read the paper, the paper was clean, and a hardcoded
     # count in a React component kept serving the old number to every reader of the live page.
     "../../../../site/components/research/DataAvailability.tsx",
+    # Machine-read files. Zenodo builds the archived record's metadata from CITATION.cff at
+    # release time, so a stale figure here does not merely sit in prose — it is published under a
+    # DOI. Both were outside this list until D-086, which is how v1.2 shipped a wrong count.
+    "CITATION.cff",
+    "README.md",
 ]
 
 
@@ -114,6 +119,31 @@ def as_int(raw):
     return None
 
 
+class unwrap(str):
+    """A file's text with every whitespace run collapsed to one space, remembering where each
+    character came from.
+
+    A carried figure does not care where the line breaks fall, but a regex does. CITATION.cff
+    wraps its abstract as folded YAML, so `82 dated\n  deviations` did not match
+    `(\\d+) dated deviations` and the surface read as clean while carrying a stale number into a
+    published DOI record (D-086). Matching on collapsed text closes that gap; the index map keeps
+    the failure message pointing at a real line in the real file.
+    """
+
+    def __new__(cls, raw):
+        parts, index, i = [], [], 0
+        for m in re.finditer(r"\S+", raw):
+            if parts:
+                parts.append(" "); index.append(m.start())
+            parts.append(m.group(0)); index.extend(range(m.start(), m.end()))
+        self = str.__new__(cls, "".join(parts))
+        self.raw, self.index = raw, index
+        return self
+
+    def line_of(self, pos):
+        return self.raw[:self.index[pos]].count("\n") + 1 if self.index else 1
+
+
 def main(argv):
     t = truth()
     surfaces = list(SURFACES) + [a for a in argv if not a.startswith("--")]
@@ -122,7 +152,8 @@ def main(argv):
     for rel in surfaces:
         path = rel if os.path.isabs(rel) else os.path.join(HERE, rel)
         if os.path.exists(path):
-            texts[os.path.normpath(rel)] = open(path, encoding="utf-8", errors="replace").read()
+            raw = open(path, encoding="utf-8", errors="replace").read()
+            texts[os.path.normpath(rel)] = unwrap(raw)
         else:
             print(f"note: surface not present, skipped — {rel}")
     if not texts:
@@ -141,7 +172,7 @@ def main(argv):
                     checked += 1
                     got = as_int(m.group(1))
                     if got != expected:
-                        line = text[:m.start()].count("\n") + 1
+                        line = text.line_of(m.start())
                         bad.append(f"  {name}:{line}  {concept}: prose says "
                                    f"{m.group(1)!r}, data says {expected}")
         if hits == 0:
