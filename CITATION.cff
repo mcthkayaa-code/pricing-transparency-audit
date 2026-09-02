@@ -32,6 +32,6 @@ abstract: >-
   needs in order to sign up, and not what a buyer needs in order to
   budget. 57 of the 64 products with a metered generation step do
   not document whether the buyer is charged when a generation fails.
-  The release carries the full audit trail, including 85 dated
+  The release carries the full audit trail, including 86 dated
   deviations and a note documenting 37 ways a documents-only audit
   of live web pages goes wrong.

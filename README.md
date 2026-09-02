@@ -64,7 +64,7 @@ first, and the pre-registered index reaches it again from the coded values. Full
 | `records/adjudicated/` | 29 third readings; where one exists it is the row that publishes |
 | `records/for-cause/` | 3 second codings prompted by a problem, reported **separately** from the pre-registered 26 |
 | `*-sources/` | verbatim vendor captures. For 159 coded values this is the only surviving evidence |
-| `orchestrator/` | the audit trail: 85 dated deviations, the adjudication queue, the reliability computation, the archive verification, the freeze stamp |
+| `orchestrator/` | the audit trail: 86 dated deviations, the adjudication queue, the reliability computation, the archive verification, the freeze stamp |
 | `tools/` | every script. The dataset regenerates from the records with `python3 tools/build_dataset.py` |
 
 ## Reproducing it

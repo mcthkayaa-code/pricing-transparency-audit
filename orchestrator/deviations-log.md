@@ -450,6 +450,31 @@ diff.
   claim. The six `unset` records are a record-completeness gap tracked on the pre-freeze checklist,
   not an archival failure.
 
+## D-087 · 2026-09-02 · Two corrections landed on one copy of a document that exists in several, and the public copies kept saying the old thing
+
+- What happened: D-084 named the DOI in `paper-draft.md` on 1 September. The site publishes a
+  separate, hand-carried copy of the paper (`site/content/research/pricing-transparency-audit.md`),
+  and that copy kept the pre-D-084 sentence — **"No DOI has been minted"** — on the live page for a
+  day, while the same page's own deviation narrative described the DOI being minted. Separately,
+  D-086 was written after the v1.2 export of the public repository and never re-exported, so the
+  public log ended at D-085 while the paper, which is also in that repository, cited D-086.
+- How it was found: a site review on the morning of 2 September, reading the live paper page
+  against this log. Not by a check.
+- Why no check caught it: `check_published_figures.py` compares *numbers* across surfaces. The site
+  copy is in its surface list and passed, because a DOI claim has no number in it — the same blind
+  spot D-081 recorded, on the same sentence. Nothing at all compared the public repository against
+  the source tree after an export.
+- What was done: the site copy's data-availability paragraph now matches the draft verbatim
+  (site commit 5ff0dea); the public repository received D-086 and the count it established, and its
+  CITATION.cff, README, freeze stamp and paper moved with it (public commit 4666881). No coded value
+  changed; the freeze stamp still verifies. This entry itself raises the count to 86, and the
+  release that carries it is v1.3.
+- The class of defect, for wave 2: a document that exists in more than one copy is a figure that
+  exists in more than one place, and every copy is a surface. Two rules follow. A draft edit is not
+  finished until `diff` of the draft against the site copy shows only the frontmatter and the
+  headline. And an entry in this log is not finished until the public repository has been
+  re-exported and pushed, in the same sitting.
+
 ## D-086 · 2026-09-01 · Two files that carry the headline figure to outside systems were never checked, and one of them shipped a wrong number into a DOI record
 
 - What happened: `CITATION.cff` said 82 dated deviations and `README.md` said 78. The count was 84.
