@@ -52,6 +52,7 @@ INCLUDE_FILES = {
     "README.md": "the entry point: what this is, what a reader must read before using a number, the finding, the file map, and how to regenerate everything",
     "LICENSE.md": "CC BY 4.0 for what the study produced, and an explicit statement that the saved vendor captures are the vendors' copyright and are evidence rather than redistributed content",
     "CITATION.cff": "so the release is citable, and so GitHub renders a cite button",
+    "pricing-transparency-audit.pdf": "the paper as a single readable file, for the archive record and for anyone who wants to read it away from a repository. Built by `tools/build_paper_pdf.py`, which refuses to write it if any figure in the rendered paper disagrees with the data, so this copy cannot drift from the source the way the study's first hand-made PDF did.",
     "paper-draft.md": "the preprint itself — a DRAFT, unsigned and not yet approved for publication. It ships with the dataset because a reader checking a figure needs the document that makes the claim, and because publishing the data while withholding the argument would be the wrong way round. Its status is stated in its own front matter",
     "analysis-first-findings.md": "the first reading of the index — the distribution, what it does and does not discriminate, the finding, and the three places the first analysis pass was wrong",
     "record-template.yaml": "the record shape, so a reader can see what a coder filled in",
@@ -75,6 +76,11 @@ INCLUDE_DIRS = {
 # --- what does NOT ship, and why ----------------------------------------------------------
 
 EXCLUDE = {
+    "paper.html":
+        "A build intermediate. `tools/build_paper_pdf.py` renders it and then renders the "
+        "PDF from it, and the PDF is what ships. Shipping both would put the same document "
+        "in the release twice in two formats that can disagree, which is the defect D-087 "
+        "records. It is gitignored for the same reason.",
     "paper-draft-tr.md":
         "A Turkish translation of the preprint, produced so the responsible human could read the "
         "paper in his own language before signing it. It is a REVIEW AID and not a publication "
