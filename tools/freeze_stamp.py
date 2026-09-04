@@ -29,6 +29,15 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "orchestrator", "freeze-stamp.md")
 
+# The freeze is an event, not a run of this script. Printing today's date beside the word
+# "frozen" told a reader the dataset was frozen on whatever day the stamp was last regenerated.
+# The event date is fixed here; the regeneration date is printed separately and labelled.
+#
+# 2026-08-17 is the date README.md and CITATION.cff's date-released both give for the freeze.
+# It was first pinned here as 2026-08-19, which is when this stamp was originally generated --
+# the same conflation of the event with the run that this constant exists to end.
+FREEZE_DATE = "2026-08-17"
+
 ARTIFACTS = [
     "dataset/coded-values.csv",
     "dataset/coded-long.csv",
@@ -116,8 +125,9 @@ def render():
     add = lines.append
     add("# Freeze stamp — Pricing Transparency Audit, wave 1")
     add("")
-    add(f"**Generated {datetime.date.today().isoformat()} by `tools/freeze_stamp.py`. "
-        "Every figure below is read from the files it describes, not typed.**")
+    add(f"**Frozen {FREEZE_DATE}. This stamp regenerated "
+        f"{datetime.date.today().isoformat()} by `tools/freeze_stamp.py`. Every figure below is "
+        "read from the files it describes, not typed.**")
     add("")
     add("Generated against commit **`" + (git("rev-parse", "HEAD")[:12] or "unknown") +
         "`** — necessarily the commit *before* this stamp is itself committed. A reader "
@@ -231,10 +241,34 @@ def render():
         "and chose to leave it as a disclosed defect**, so this is a decision on the record "
         "rather than an open question.")
     add("")
-    add("**No DOI, by decision** (D-081). The paper had carried a sentence from the protocol "
-        "claiming one was minted at publication; none was. The claim is retracted, the release "
-        "is identified by this repository and the checksums above, and the owner has deferred "
-        "minting an identifier.")
+    # This paragraph was typed, and it went stale the day the DOI was minted: the stamp was
+    # hand-edited to announce it (D-084) and this generator still printed the retraction, so a
+    # regeneration would have silently un-published the DOI. Read it from CITATION.cff instead.
+    doi = ""
+    try:
+        cff = open(os.path.join(HERE, "CITATION.cff"), encoding="utf-8").read()
+        m = re.search(r"^doi:\s*(\S+)", cff, re.M)
+        doi = m.group(1) if m else ""
+        # The version DOI lives in the identifiers block; naming only the concept DOI would
+        # drop a published fact the hand-edited stamp had carried.
+        v = re.search(r"value:\s*(\S+)\s*\n\s*description:\s*Version DOI for (\S+)", cff)
+        ver, ver_label = (v.group(1), v.group(2)) if v else ("", "")
+    except OSError:
+        doi, ver, ver_label = "", "", ""
+    if doi:
+        add(f"**DOI minted 2026-09-01** (D-084, reversing D-081). The paper had carried a "
+            "sentence from the protocol claiming an identifier was minted at publication; at "
+            "this freeze none was, and D-081 recorded that absence as a decision rather than an "
+            "oversight. The release is now archived on Zenodo: concept DOI "
+            f"**{doi}** always resolves to the latest version"
+            + (f", and **{ver}** identifies {ver_label}" if ver else "")
+            + ". The per-file checksums above remain the way to verify that the copy a reader "
+            "holds is the copy that was frozen.")
+    else:
+        add("**No DOI, by decision** (D-081). The paper had carried a sentence from the protocol "
+            "claiming one was minted at publication; none was. The claim is retracted, the "
+            "release is identified by this repository and the checksums above, and the owner has "
+            "deferred minting an identifier.")
     add("")
     add("**Wave-2 items are not blockers and are listed as such** in "
         "`orchestrator/pre-freeze-checklist.md`: a fourth attribution kind for "

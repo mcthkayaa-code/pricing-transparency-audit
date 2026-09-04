@@ -29,12 +29,25 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-WORDS = {
-    70: "Seventy", 71: "Seventy-one", 72: "Seventy-two", 73: "Seventy-three",
-    74: "Seventy-four", 75: "Seventy-five", 76: "Seventy-six", 77: "Seventy-seven",
-    78: "Seventy-eight", 79: "Seventy-nine", 80: "Eighty", 81: "Eighty-one",
-    82: "Eighty-two", 83: "Eighty-three", 84: "Eighty-four", 85: "Eighty-five",
-}
+# This map was typed by hand and stopped at 85, so the day the log reached 87 the checker read
+# "Eighty-seven" as an unknown word rather than as a wrong figure. A hand-maintained list that
+# has to grow is the same defect this file exists to catch, so it is generated.
+_ONES = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+         "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen",
+         "Eighteen", "Nineteen"]
+_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+
+def _word(n):
+    if n < 20:
+        return _ONES[n]
+    tens, ones = divmod(n, 10)
+    return _TENS[tens] + ("-" + _ONES[ones].lower() if ones else "")
+
+
+# Stops at 99 on purpose: above that the study writes digits. An unknown word yields None
+# from as_int and is reported as a mismatch, which is the safe direction to fail.
+WORDS = {n: _word(n) for n in range(0, 100)}
 
 # Files whose prose makes numeric claims a reader can check. Paths are relative to the study root.
 SURFACES = [
@@ -88,6 +101,7 @@ def patterns(t):
     return [
         ("deviation count", dev, [
             r"(\d+) dated deviations",
+            r"carries \*\*(\d+) numbered entries\*\*",
             r"(\d+) deviations say otherwise",
             r"\|\s*Deviations logged\s*\|\s*\*\*(\d+)\*\*",
             r"deviations logged \| \*\*(\d+)\*\*",
@@ -97,12 +111,12 @@ def patterns(t):
         ]),
         ("highest deviation id", mx, [r"D-001 to D-0*(\d+)"]),
         ("failure modes", t["failure_modes"], [r"(\d+) ways a documents-only",
-                                               r"(\d+) failure modes"]),
+                                               (r"(\d+) failure modes",)]),   # retired: prose says "N ways a documents-only audit ..."
         ("cited captures", t["citations"], [r"\d+ of (\d+) citations resolve",
-                                            r"(\d+) archive citations",
+                                            (r"(\d+) archive citations",),   # retired: prose says "N of M citations resolve"
                                             r"\*\*total cited captures\*\* \| \*\*(\d+)\*\*"]),
         ("resolving captures", t["citations_resolving"], [r"(\d+) of \d+ citations resolve",
-                                                          r"of which (\d+) resolve"]),
+                                                          (r"of which (\d+) resolve",)]),   # retired: carried by the sentence above
         # Phrasings that live only in the press kit. They are checked when it is passed with
         # --extra and reported as skipped when it is not — never silently dropped.
         ("blind pass-2 records", t["pass2"], [r"(\d+) blind second codings"], False),
@@ -160,21 +174,44 @@ def main(argv):
         print("FAIL check_published_figures read ZERO surfaces.")
         return 2
 
-    bad, checked, skipped = [], 0, []
+    bad, dead, checked, skipped = [], [], 0, []
     for entry in patterns(t):
         concept, expected, regexes = entry[0], entry[1], entry[2]
         required = entry[3] if len(entry) > 3 else True
         hits = 0
-        for name, text in texts.items():
-            for rx in regexes:
-                for m in re.finditer(rx, text, re.M):
-                    hits += 1
-                    checked += 1
-                    got = as_int(m.group(1))
-                    if got != expected:
-                        line = text.line_of(m.start())
-                        bad.append(f"  {name}:{line}  {concept}: prose says "
-                                   f"{m.group(1)!r}, data says {expected}")
+        for rx in regexes:
+            # A pattern may be declared retired by wrapping it in a tuple: the prose has stopped
+            # using that phrasing. Declaring it is the difference between a known gap and a blind
+            # one, and a pattern that dies WITHOUT being declared still fails the run.
+            retired = isinstance(rx, tuple)
+            if retired:
+                rx = rx[0]
+            rx_hits, seen = 0, set()
+            for name, text in texts.items():
+                # Collapsed text catches figures split by a line wrap (D-086). Raw text catches
+                # patterns anchored with ^, which collapsing destroys: two of the patterns below
+                # had been dead since collapsing was introduced, and the concept still passed
+                # because its other patterns matched. Search both and de-duplicate.
+                for source, is_raw in ((text, False), (text.raw, True)):
+                    for m in re.finditer(rx, source, re.M):
+                        line = (source[:m.start()].count("\n") + 1) if is_raw \
+                            else text.line_of(m.start())
+                        key = (name, line, m.group(1))
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        rx_hits += 1
+                        hits += 1
+                        checked += 1
+                        if as_int(m.group(1)) != expected:
+                            bad.append(f"  {name}:{line}  {concept}: prose says "
+                                       f"{m.group(1)!r}, data says {expected}")
+            if rx_hits == 0 and required and not retired:
+                # A pattern that matches nothing is not harmless just because a sibling pattern
+                # matched. It is a phrasing this checker can no longer see. Two patterns here were
+                # dead for weeks because collapsing the text broke their ^ anchor, and the concept
+                # kept passing on its other patterns while the paper carried a stale figure.
+                dead.append(f"  {concept}: pattern matched nothing anywhere -- {rx}")
         if hits == 0:
             if required:
                 bad.append(f"  (nowhere)  {concept}: matched NOTHING — the phrasing changed and "
@@ -185,6 +222,13 @@ def main(argv):
     if bad:
         print(f"FAIL check_published_figures {len(bad)} problem(s):")
         print("\n".join(bad))
+        if dead:
+            print("also, patterns that matched nothing:")
+            print("\n".join(dead))
+        return 1
+    if dead:
+        print(f"FAIL check_published_figures {len(dead)} pattern(s) matched nothing:")
+        print("\n".join(dead))
         return 1
     if skipped:
         print("skipped, no surface here states them: " + "; ".join(skipped))

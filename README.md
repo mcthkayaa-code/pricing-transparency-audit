@@ -1,7 +1,16 @@
 # Pricing Transparency and Subscription Friction in Consumer AI Products
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22234975.svg)](https://doi.org/10.5281/zenodo.22234975)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE.md)
+
 **A cross-sectional documentation audit of 76 products across 15 categories. Wave 1. Dataset frozen
 2026-08-17.**
+
+The paper is also published, in full and in the same words, at
+**[aitoolspolice.com/research/pricing-transparency-audit](https://aitoolspolice.com/research/pricing-transparency-audit/)**.
+That page and `paper-draft.md` here are the same document; this repository additionally carries the
+records, the instruments and the audit trail. The DOI above is the concept DOI and always resolves
+to the latest version; **10.5281/zenodo.22234976** identifies v1.0.
 
 76 consumer AI products were coded against a **pre-registered 37-variable instrument**, inside one
 collection window, **from official vendor documents only**. No product was used, trialled, purchased or
@@ -64,7 +73,7 @@ first, and the pre-registered index reaches it again from the coded values. Full
 | `records/adjudicated/` | 29 third readings; where one exists it is the row that publishes |
 | `records/for-cause/` | 3 second codings prompted by a problem, reported **separately** from the pre-registered 26 |
 | `*-sources/` | verbatim vendor captures. For 159 coded values this is the only surviving evidence |
-| `orchestrator/` | the audit trail: 86 dated deviations, the adjudication queue, the reliability computation, the archive verification, the freeze stamp |
+| `orchestrator/` | the audit trail: 88 dated deviations, the adjudication queue, the reliability computation, the archive verification, the freeze stamp |
 | `tools/` | every script. The dataset regenerates from the records with `python3 tools/build_dataset.py` |
 
 ## Reproducing it

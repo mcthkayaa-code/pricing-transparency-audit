@@ -4345,3 +4345,70 @@ discovered by a referee diffing an appendix.
   introduced after the earlier session-limit failures did its job under a harder failure than it
   was built for.
 
+## D-088 · 2026-09-04 · The figure checker was blind in two places, and the paper carried a stale count in three
+
+- What happened: `paper-draft.md` and the site copy said the deviations log carried "78 numbered
+  entries" and headed two sections "Eighty-four deviations" while the log held 86.
+  `check_published_figures.py` reported OK throughout.
+- Why it went unseen, which is the part worth keeping: two separate blind spots, neither visible
+  from the tool's own output. First, no pattern matched the phrase "numbered entries", so that
+  sentence was never checked in any surface. Second, the two patterns anchored with `^` could
+  never fire, because D-086 introduced whitespace-collapsing to catch figures split across a line
+  wrap in folded YAML, and collapsing puts every heading mid-line. The concept still passed on its
+  other patterns, so a passing concept hid two dead ones. **The guard against a blind check was
+  written per concept, not per pattern.**
+- What changed: the checker now matches each pattern against both the collapsed text and the raw
+  text and de-duplicates; the "numbered entries" phrasing is declared; a pattern that matches
+  nothing anywhere now fails the run on its own, even when its concept passes; and three patterns
+  the prose has genuinely stopped using are declared retired in the source so a newly dead one is
+  still distinguishable from a known gap. Checked figures went from 38 to 44 across the same eight
+  surfaces. The three stale statements are corrected in the draft and the site copy.
+- Also closed: `pricing-transparency-public/` was a stale export. Its README said 78 dated
+  deviations and its log held 84 while the private tree held 85, so the public dataset, the GitHub
+  repository built from it and anyone citing the release were a version behind.
+  `export_public_dataset.py --write` was re-run and the two trees now match.
+- What did NOT change: no record, coded value, attribution or index score. The freeze stamp already
+  carried 85, derived rather than typed, and `verify_freeze.py` passes unchanged.
+- Two more defects of the same shape, found while fixing the first. **`freeze_stamp.py` carried a
+  typed paragraph and it had gone stale**: it still printed "No DOI, by decision" (D-081), while
+  the stamp itself had been hand-edited to announce the minted DOI (D-084). Regenerating the stamp
+  would have silently un-published the DOI. The paragraph is now derived from `CITATION.cff`, and
+  `CITATION.cff` gained an `identifiers` block carrying the concept DOI, the v1.0 version DOI and
+  the canonical page URL, so both identifiers have one home rather than living only in prose.
+  **And the word-number map in `check_published_figures.py` was typed and stopped at 85**, so the
+  day the log reached 87 the checker read "Eighty-seven" as an unknown word rather than as a wrong
+  figure. It is generated now. The tool built to catch typed figures going stale contained two of
+  them.
+- One further change to the stamp, which is a correction to how it describes itself: it printed
+  "Generated {today}" for a file that is regenerated whenever a living document changes, so a
+  reader was told the dataset was frozen on whatever day the stamp last ran. It now prints the
+  freeze date, which is fixed at 2026-08-19, and the regeneration date separately.
+
+
+## D-089 · 2026-09-04 · A session overwrote another session's log entry by copying a file from a stale tree
+
+- What happened: while fixing D-088 I copied `orchestrator/deviations-log.md`, `README.md`,
+  `CITATION.cff`, the freeze stamp and the paper from a local working tree onto a fresh checkout of
+  `main` and committed the result. That local tree had last synced before D-087 was written, so the
+  commit **replaced D-087 with a different entry of the same number and deleted the original**,
+  and moved the count backwards from 86 to a recomputed 87 that was arrived at from the wrong base.
+  Nothing else of the other session's work was lost: `README.md` and `CITATION.cff` differed only in
+  the count.
+- The false claim it produced, which is the worse half: the replacement entry asserted that
+  `/corrections` cited "D-087" for a fix that had never been logged, and that a reader checking the
+  release would find nothing under that id. **D-087 existed.** It had been written on 2 September
+  and it is exactly the entry the corrections note points at. The claim was an artefact of reading
+  a stale copy and not checking the remote before writing.
+- What was done: D-087 is restored verbatim from the pre-overwrite commit, the replacement entry is
+  withdrawn rather than renumbered because its premise was false, D-088 is kept with its figures
+  corrected to the real base, and this entry records the incident. The count is recomputed from the
+  restored log.
+- Why it is logged rather than quietly repaired: the study's rule is that error found after the
+  freeze is disclosed and not absorbed, and an overwrite that destroys part of the audit trail is
+  the kind of error this log exists for. A reader comparing the public repository's history will see
+  one commit that removed D-087 and one that put it back.
+- The rule that would have prevented it, and it is not "be careful": **a file that is edited by more
+  than one session is not safe to copy wholesale onto a fresh checkout.** Fetch and diff the target
+  against the source first; if the target has moved, merge rather than copy. The same class as D-087
+  itself, one level up: that entry is about one document existing in several copies, and this is
+  about one copy being older than the reader thinks it is.

@@ -13,7 +13,18 @@ authors:
     affiliation: AI Tools Police
     orcid: 'https://orcid.org/0009-0007-6379-0416'
 repository-code: 'https://github.com/mcthkayaa-code/pricing-transparency-audit'
+url: 'https://aitoolspolice.com/research/pricing-transparency-audit/'
 doi: 10.5281/zenodo.22234975
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22234975
+    description: Concept DOI, always resolves to the latest version
+  - type: doi
+    value: 10.5281/zenodo.22234976
+    description: Version DOI for v1.0
+  - type: url
+    value: 'https://aitoolspolice.com/research/pricing-transparency-audit/'
+    description: Canonical human-readable version of the paper
 license: CC-BY-4.0
 date-released: '2026-08-17'
 keywords:
@@ -32,6 +43,6 @@ abstract: >-
   needs in order to sign up, and not what a buyer needs in order to
   budget. 57 of the 64 products with a metered generation step do
   not document whether the buyer is charged when a generation fails.
-  The release carries the full audit trail, including 86 dated
+  The release carries the full audit trail, including 88 dated
   deviations and a note documenting 37 ways a documents-only audit
   of live web pages goes wrong.

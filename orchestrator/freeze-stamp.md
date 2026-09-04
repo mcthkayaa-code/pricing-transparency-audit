@@ -1,14 +1,14 @@
 # Freeze stamp — Pricing Transparency Audit, wave 1
 
-**Generated 2026-08-19 by `tools/freeze_stamp.py`. Every figure below is read from the files it describes, not typed.**
+**Frozen 2026-08-17. This stamp regenerated 2026-09-04 by `tools/freeze_stamp.py`. Every figure below is read from the files it describes, not typed.**
 
-Generated against commit **`4a02879f1e4b`** — necessarily the commit *before* this stamp is itself committed. A reader verifying the hashes should check out that commit, or accept that this file is the only difference.
+Generated against commit **`603830522592`** — necessarily the commit *before* this stamp is itself committed. A reader verifying the hashes should check out that commit, or accept that this file is the only difference.
 
 ## What freezing means
 
 **After this stamp, a correction to the dataset is a published erratum and not an edit.** The records, the coded values, the attributions and the index scores stop moving. Anything found later is recorded in `orchestrator/deviations-log.md` and carried into the paper as a correction with its date, in the open.
 
-This is not a claim that the dataset is free of error. 86 deviations say otherwise, several of them retracting a claim this study had already made. It is a claim that **error found after this point is disclosed rather than absorbed.** (That count is interpolated, not typed: this sentence read 'Seventy-six' beside a table printing 77 until the preprint draft caught it — a typed figure going stale inside the one document that must not be wrong about its own contents.)
+This is not a claim that the dataset is free of error. 88 deviations say otherwise, several of them retracting a claim this study had already made. It is a claim that **error found after this point is disclosed rather than absorbed.** (That count is interpolated, not typed: this sentence read 'Seventy-six' beside a table printing 77 until the preprint draft caught it — a typed figure going stale inside the one document that must not be wrong about its own contents.)
 
 ## The frame
 
@@ -20,7 +20,7 @@ This is not a claim that the dataset is free of error. 86 deviations say otherwi
 | for-cause second codings (reported separately) | 3 |
 | quarantined pass-2 records (never publish) | 5 |
 | coded values in the published dataset | **2,812** |
-| deviations logged | **86** |
+| deviations logged | **88** |
 
 ## Unknowns, all attributed
 
@@ -83,7 +83,7 @@ SHA-256, so a reader can verify the copy they hold is the copy that was frozen.
 
 | sha256 (first 16) | bytes | file | why it moves |
 |---|---|---|---|
-| `5b50872d1e7b14e8` | 25,609 | `methods-tooling-failure-modes.md` | gains a mode whenever this study's own tooling is caught failing |
+| `97f0b144af3ee5cb` | 28,694 | `methods-tooling-failure-modes.md` | gains a mode whenever this study's own tooling is caught failing |
 
 ## What this stamp does NOT cover
 
