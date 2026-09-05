@@ -108,6 +108,13 @@ def patterns(t):
             r"^### 3\.9 ([A-Z][a-z]+(?:-[a-z]+)?) deviations",
             r"^\*\*10\. ([A-Z][a-z]+(?:-[a-z]+)?) deviations",
             r"This is not a claim that the dataset is free of error\. (\d+) deviations",
+            # D-091: the reconciliation row narrates the count in prose and concludes with it.
+            # Every pattern above matches a *label* next to the number ("dated deviations",
+            # "numbered entries"). This one has no label, so the row could disagree with its own
+            # header, and did: the header read 89 while the cell still ended "The count is 85.
+            # This paper prints 85." The checker passed 44 figures over it.
+            r"The count is (\d+)\.",
+            r"This paper prints (\d+),",
         ]),
         ("highest deviation id", mx, [r"D-001 to D-0*(\d+)"]),
         ("failure modes", t["failure_modes"], [r"(\d+) ways a documents-only",

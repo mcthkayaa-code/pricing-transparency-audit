@@ -4412,3 +4412,62 @@ discovered by a referee diffing an appendix.
   against the source first; if the target has moved, merge rather than copy. The same class as D-087
   itself, one level up: that entry is about one document existing in several copies, and this is
   about one copy being older than the reader thinks it is.
+
+## D-090 · 2026-09-05 · The vendor changed under a frozen record, and our own review now says something different
+
+- What happened: the adjudicated record for `adobe-express` codes the entry tier, read from
+  `https://www.adobe.com/express/pricing?country=us` on 2026-08-14 and agreed by both passes, as
+  **"Acrobat Express" at US$10.99/mo**, `headline_billing_basis: per_month_billed_monthly`,
+  `annual_condition_disclosure: not_applicable` on the evidence "The entry tier has no annual
+  billing option at all", and `annual_default_toggle: no_toggle`. Read again on the same URL on
+  2026-09-05, that screen shows three individual plans: Adobe Express Free, **Adobe Express Premium
+  at $9.99/mo with a $99.99/yr prepaid option**, and **Adobe Firefly Pro** at $19.99/mo,
+  $16.99/mo on an annual commitment paid monthly, or $167.99/yr prepaid.
+- **This is not a coding error and no value is being changed.** Both passes agreed, the evidence
+  quotes the card verbatim, and the local text capture
+  `records/pass2/adobe-express-sources/pricing-us-country-param-2026-08-14.txt` preserves what was
+  read. The vendor renamed the card, lowered the headline, added an annual route where the record
+  correctly recorded none, and introduced a tier above it, inside three weeks.
+- Why it is logged anyway: our review of the same product now publishes the September figures, so a
+  reader holding the dataset and the review together sees two of our own dated records disagree.
+  The freeze rule is that error found after the freeze is disclosed rather than absorbed, and the
+  same rule should cover a record that has been overtaken by the product it describes. The record
+  stands as a dated observation; this entry is the pointer that says what changed and when.
+- What it corroborates, which is worth more than the correction: the record's own `display_variant`
+  deviation already logged that the bare pricing URL geo-serves TRY/Türkiye pricing by default
+  ("Adobe Express Premium", TRY 238.80/mo) and that the US/USD state is reached through the
+  vendor's own region selector, and its sources note that 4 of 5 fresh loads rendered USD while 1
+  of 5 rendered TRY. **All three held on 2026-09-05**: the bare URL served TRY 238.80 again, and
+  `?country=us` was the working route. A variable this study coded as a display artefact is
+  turning out to be a stable property of the vendor.
+- The lesson for the desk, and it is mine: I spent an hour trying `countryCode`, locale path
+  prefixes, `hreflang`, the network tab, three Wayback snapshots and the help centre to find a USD
+  view of this page, and gave up. **The parameter was already written in this study's own record,
+  in the source URL of the value I was trying to check.** Read the dataset before re-deriving what
+  it already contains.
+
+## D-091 · 2026-09-05 · The paper's own reconciliation row disagreed with its own header, and the checker read past it because the number carried no label
+
+- What happened: §3.10's reconciliation table has a row for **Deviations logged**. Its header cell
+  was updated to the current count on every pass that moved it. The body of the same cell narrates
+  how the figure moved, entry by entry, and closes with two bare sentences: **"The count is 85.
+  This paper prints 85."** That narration stopped at D-086 and was never extended, so the row read
+  **89 in its header and 85 in its body**, on the site copy and in the draft, at the same time.
+- How it was found: reading the diff of the unshipped 88-to-89 update before pushing it, not by a
+  check. The site had been serving the contradiction since D-087 landed on 2 September.
+- Why no check caught it: `check_published_figures.py` locates a figure by the words next to it.
+  Every deviation-count pattern it holds is anchored to a label the prose puts beside the number
+  ("dated deviations", "numbered entries", "deviations say otherwise", the table header's bold
+  cell). **"The count is 85" has no label.** The sentence is the only place in the paper where the
+  study's headline count is stated as a bare fact, and it was the one place nothing looked. The
+  checker reported **OK, 44 stated figures across 8 surfaces match the data** over it.
+- What changed: two patterns added, `r"The count is (\d+)\."` and `r"This paper prints (\d+),"`.
+  Re-run, the checker fails with four problems across the two surfaces that carry the row. The
+  narration is extended through this entry and both surfaces now state 90.
+- The class, and this is the third time: D-085 was a count the checker had no concept for, D-086
+  was a surface the checker did not read, and this is a **phrasing** inside a surface it does read
+  and a concept it does hold. A pattern list is a list of the ways we have already been wrong.
+  It cannot cover the way we are wrong next. What makes the tool worth keeping is not that it
+  catches everything but that every miss becomes a pattern, and the count of patterns is itself a
+  disclosed figure.
+- Related: D-078 (the reconciliation table's own audit), D-088 (checker blind in two places).
