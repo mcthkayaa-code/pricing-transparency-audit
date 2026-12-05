@@ -107,3 +107,10 @@ release is built for — please open an issue.
 Licensing is split and [`LICENSE.md`](LICENSE.md) explains why: **everything this study produced is CC
 BY 4.0**, and the saved vendor captures are the vendors' copyright and are included as evidence, not
 redistributed content.
+
+## Related datasets from the same publication
+
+Later studies use the same documents-only method and are released on the same terms (CC BY 4.0):
+
+- **EU AI Act Transparency Audit: dataset**: [10.5281/zenodo.24417865](https://doi.org/10.5281/zenodo.24417865)
+- **Who Owns AI Output? Dataset** (ownership, commercial use, indemnity and training terms of 52 generative AI products): [10.5281/zenodo.24457464](https://doi.org/10.5281/zenodo.24457464)
